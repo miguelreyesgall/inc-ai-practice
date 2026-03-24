@@ -1,0 +1,290 @@
+ESTÁNDARES DE EFICIENCIA ENERGÉTICA INDUSTRIAL
+Guía de Referencia para Diagnóstico y Optimización
+Referencia: ISO 50001, IEC 60034-30, UPTIME Energy Analytics Framework
+
+===========================================================================
+1. INTRODUCCIÓN — EFICIENCIA ENERGÉTICA EN SISTEMAS DE BOMBEO
+===========================================================================
+
+Los sistemas de bombeo representan el 20% del consumo eléctrico industrial
+mundial y hasta el 50% en instalaciones de agua, minería y petroquímica.
+La eficiencia energética en bombeo es el indicador más crítico para:
+
+  - Reducción de costos operativos (electricidad es 40–60% del costo total de bombeo)
+  - Reducción de emisiones de CO₂
+  - Indicador indirecto de desgaste mecánico (eficiencia cae con el desgaste)
+  - Cumplimiento regulatorio (ISO 50001, RETIE en Colombia)
+
+EFICIENCIA DEL SISTEMA DE BOMBEO:
+    η_sistema = η_bomba × η_motor × η_transmisión × η_variador (si aplica)
+
+    Valores típicos en buen estado:
+      η_bomba:       75–90% (bombas nuevas en BEP)
+      η_motor IE3:   92–96% (según potencia nominal)
+      η_transmisión: 97–99% (acoplamiento directo)
+      η_variador:    95–98% (VFD moderno)
+      η_sistema:     65–80% (sistema bien diseñado y mantenido)
+
+DEGRADACIÓN TÍPICA POR DESGASTE:
+    Después de 5 años sin mantenimiento:
+      η_bomba puede caer a 60–65% (anillos de desgaste, desgaste de impulsor)
+      Consumo energético adicional: 15–25% respecto al valor nominal
+
+===========================================================================
+2. ZONAS OPERATIVAS DE EFICIENCIA
+===========================================================================
+
+ZONA EFICIENTE:
+    Definición: Operación dentro del 80–110% del caudal BEP.
+    Eficiencia del sistema: > 70% de la eficiencia nominal.
+    Consumo: Dentro del ±10% del consumo óptimo de diseño.
+    Indicadores:
+      - Temperatura de rodamientos: < 70°C
+      - Vibración: Zona A o B (ISO 10816)
+      - Factor de potencia: > 0.85
+      - Corriente: Dentro del ±5% de la corriente nominal
+    Acción recomendada: Continuar operación. Monitoreo periódico.
+
+ZONA INEFICIENTE:
+    Definición: Operación fuera del rango 65–80% BEP o > 115% BEP.
+    Eficiencia del sistema: 50–70% de la eficiencia nominal.
+    Consumo excedente: 10–30% por encima del óptimo.
+    Indicadores:
+      - Temperatura de rodamientos: 70–80°C
+      - Vibración: Zona B-C (ISO 10816)
+      - Factor de potencia: 0.75–0.85
+      - Corriente: ±10% de la corriente nominal
+    Causas frecuentes:
+      a) Punto de operación incorrecto (sistema mal dimensionado)
+      b) Desgaste de impulsor o anillos de desgaste
+      c) Velocidad fija en sistema con demanda variable
+      d) Válvulas de estrangulamiento usadas como control de caudal
+    Acción: Auditoría energética. Evaluar instalación de VFD.
+
+ZONA CRÍTICA:
+    Definición: Eficiencia del sistema < 50% de la nominal, o consumo > 130% del óptimo.
+    Consumo excedente: > 30% por encima del óptimo.
+    Indicadores:
+      - Temperatura de rodamientos: > 80°C
+      - Vibración: Zona C o D (ISO 10816)
+      - Factor de potencia: < 0.75
+      - Corriente: > 115% de la corriente nominal
+    Causas frecuentes:
+      a) Desgaste severo de componentes hidráulicos
+      b) Cavitación prolongada
+      c) Bloqueo parcial en succión o descarga
+      d) Motor sobredimensionado operando a baja carga
+      e) Falla en rodamientos generando fricción mecánica adicional
+    Acción: Intervención urgente. Análisis costo-beneficio de reemplazo.
+
+===========================================================================
+3. INDICADORES CLAVE DE EFICIENCIA ENERGÉTICA (KPIs)
+===========================================================================
+
+SEI — Specific Energy Intensity (Intensidad Energética Específica):
+    SEI = kWh consumidos / m³ bombeados
+    Unidad: kWh/m³
+    Valores de referencia (bomba centrífuga industrial):
+      Óptimo:        0.2 – 0.4 kWh/m³
+      Aceptable:     0.4 – 0.7 kWh/m³
+      Ineficiente:   0.7 – 1.2 kWh/m³
+      Crítico:       > 1.2 kWh/m³
+
+Wire-to-Water Efficiency (Eficiencia Total del Sistema):
+    η_ww = (ρ × g × Q × H) / P_eléctrica_entrada
+    Donde:
+      ρ = densidad del fluido (kg/m³)
+      g = 9.81 m/s²
+      Q = caudal (m³/s)
+      H = altura manométrica total (m)
+      P = potencia eléctrica consumida (W)
+    Umbral mínimo aceptable para bombas > 22 kW: η_ww > 0.55
+
+Power Factor (Factor de Potencia):
+    FP = P_activa (kW) / P_aparente (kVA)
+    Valores:
+      Bueno:      > 0.92
+      Aceptable:  0.85 – 0.92
+      Deficiente: < 0.85
+    Impacto: FP < 0.85 genera penalización en factura eléctrica (en Colombia,
+             penalización por Res. CREG 024/2005 si FP < 0.9).
+
+Energy Performance Index (EPI):
+    EPI = Consumo_real / Consumo_referencia × 100%
+    EPI < 100%: más eficiente que referencia (positivo)
+    EPI > 110%: alerta de ineficiencia
+    EPI > 130%: crítico — investigar causa
+
+===========================================================================
+4. VARIADORES DE FRECUENCIA (VFD) — IMPACTO EN EFICIENCIA
+===========================================================================
+
+Los VFD son la medida de mayor retorno de inversión en sistemas de bombeo
+con demanda variable.
+
+LEY DE AFINIDAD PARA BOMBAS:
+    Caudal: Q₂/Q₁ = n₂/n₁
+    Altura:  H₂/H₁ = (n₂/n₁)²
+    Potencia: P₂/P₁ = (n₂/n₁)³   ← relación cúbica (clave para ahorro)
+
+EJEMPLO DE AHORRO:
+    Bomba a 100% velocidad: P = 100 kW
+    Reducir velocidad al 80%:  P = (0.8)³ × 100 = 51.2 kW  → Ahorro: 48.8%
+    Reducir velocidad al 60%:  P = (0.6)³ × 100 = 21.6 kW  → Ahorro: 78.4%
+
+CRITERIO DE VIABILIDAD VFD:
+    ROI simple = Costo_VFD / Ahorro_anual_energía
+    Si ROI < 3 años: inversión altamente recomendable
+    Si ROI 3–5 años: analizar con financiamiento
+    Típicamente, VFD en bomba > 15 kW con perfil de carga variable
+    → ROI en 1–2.5 años.
+
+ADVERTENCIA — ARMÓNICOS:
+    Los VFD generan armónicos de corriente (3°, 5°, 7° armónico) que pueden:
+    - Sobrecalentar el motor (reducir vida útil)
+    - Generar corrientes de fuga en rodamientos (EDM)
+    - Interferir con otros equipos
+    Solución: Filtro de línea (reactor de entrada) + rodamiento aislado en
+              extremo opuesto al accionamiento.
+
+===========================================================================
+5. DIAGNÓSTICO ENERGÉTICO — PROCEDIMIENTO
+===========================================================================
+
+PASO 1: MEDICIÓN DE LÍNEA BASE
+    Instalar analizador de energía (clase B, IEC 61000-4-30):
+    - Potencia activa (kW) cada 1 minuto, promedio 24h
+    - Factor de potencia
+    - THD (Distorsión armónica total) de corriente
+    - Registrar simultáneamente: caudal, presión diferencial, temperatura
+
+PASO 2: CÁLCULO DE EFICIENCIA ACTUAL
+    η_sistema_actual = (ρ × g × Q_medido × H_medido) / P_medida
+
+    Comparar con η_sistema_diseño (de la curva de la bomba).
+    Si η_actual < 0.85 × η_diseño → hay oportunidad de mejora significativa.
+
+PASO 3: IDENTIFICACIÓN DE PÉRDIDAS
+    Pérdidas hidráulicas: η_bomba < 0.80 → desgaste, cavitación, punto operación
+    Pérdidas mecánicas:   vibración > Zona B → rodamientos, desalineación
+    Pérdidas eléctricas:  FP < 0.85, THD > 8% → armónicos, motor ineficiente
+
+PASO 4: CUANTIFICACIÓN DE IMPACTO
+    Costo anual excedente = (P_real - P_óptima) × horas_operación × tarifa_kWh
+    En Colombia (2024): tarifa industrial ≈ COP 350–500/kWh
+
+PASO 5: PRIORIZACIÓN DE MEDIDAS
+    Prioridad 1: VFD si perfil de carga variable (ROI 1–3 años)
+    Prioridad 2: Mantenimiento mecánico si η_bomba < 70% (ROI < 1 año)
+    Prioridad 3: Reemplazo motor si IE1/IE2 y > 15 años (ROI 3–5 años)
+    Prioridad 4: Compensación de reactivos si FP < 0.85
+
+===========================================================================
+6. BENCHMARKS DE CONSUMO POR TIPO DE APLICACIÓN
+===========================================================================
+
+SISTEMAS DE AGUA POTABLE (plantas de tratamiento):
+    Clase A (alta eficiencia): < 0.35 kWh/m³
+    Clase B (eficiencia media): 0.35–0.6 kWh/m³
+    Clase C (baja eficiencia):  > 0.6 kWh/m³
+    Referencia: SSPD Colombia, circular 20141000062205
+
+SISTEMAS DE BOMBEO EN MINERÍA:
+    Drenaje de mina:     0.5 – 2.0 kWh/m³ (variable con profundidad)
+    Bombeo de pulpa:     1.5 – 4.0 kWh/m³
+    Agua de proceso:     0.3 – 0.8 kWh/m³
+
+INDUSTRIA MANUFACTURERA:
+    Sistemas de enfriamiento: 0.15 – 0.4 kWh/m³
+    Sistemas contra incendio: medición en pruebas periódicas
+    Procesos químicos:         altamente variable (0.5 – 5.0 kWh/m³)
+
+===========================================================================
+7. NORMATIVA APLICABLE EN COLOMBIA
+===========================================================================
+
+RETIE (Reglamento Técnico de Instalaciones Eléctricas):
+    - Artículo 16: Factor de potencia mínimo 0.9 para instalaciones > 50 kVA.
+    - Aplicable a sistemas industriales conectados a media tensión.
+
+PROURE (Programa de Uso Racional y Eficiente de Energía):
+    - Decreto 2331/2007 y Res. 41012/2015 del MME.
+    - Obliga a sectores industriales > 200 tep/año a implementar SGEn.
+    - Meta sectorial: reducción del 12% de intensidad energética al 2025.
+
+ISO 50001:2018 — Sistema de Gestión de Energía:
+    - Establece marco para medición, análisis y mejora continua del consumo.
+    - Requiere definir línea base energética (EnB) e indicadores (EnPI).
+    - Certificación por entidad acreditada (ONAC en Colombia).
+
+IEC 60034-30:2014 — Clases de eficiencia de motores eléctricos:
+    IE1 (Estándar):  prohibido en nuevas instalaciones > 0.75 kW en UE y muchos países
+    IE2 (Alta):      mínimo aceptable en Colombia para motores nuevos
+    IE3 (Premium):   recomendado para operación > 4,000 h/año
+    IE4 (Super Premium): economicamente viable en motores > 45 kW
+
+===========================================================================
+8. OPORTUNIDADES DE OPTIMIZACIÓN COMUNES
+===========================================================================
+
+OPORTUNIDAD 1: Control de velocidad variable
+    Aplicable cuando: Demanda de caudal o presión varía > 20% en el tiempo.
+    Ahorro típico: 20–50% del consumo energético.
+    Implementación: VFD + sensor de presión + controlador PID.
+
+OPORTUNIDAD 2: Reducción de la altura manométrica innecesaria
+    Causa: Sobredimensionamiento de la bomba en el diseño original.
+    Diagnóstico: Válvulas de estrangulamiento permanentemente > 30% cerradas.
+    Solución: Recorte del impulsor (trimming) según curva de la bomba.
+    Ahorro típico: 10–25%.
+
+OPORTUNIDAD 3: Mantenimiento de la eficiencia hidráulica
+    Causa: Holguras de impulsor aumentadas por desgaste.
+    Diagnóstico: Curva H-Q medida vs. diseño.
+    Solución: Reemplazo de anillos de desgaste.
+    Ahorro típico: 5–15%.
+
+OPORTUNIDAD 4: Reemplazo de motores IE1/IE2 por IE3/IE4
+    Aplicable: Motores > 10 años, operación > 6,000 h/año.
+    Ahorro típico: 3–8% del consumo del motor.
+    Considerar: Costo del motor IE3 ≈ 20–40% más que IE2.
+
+OPORTUNIDAD 5: Eliminación de bombas en paralelo innecesarias
+    Causa: Sistemas diseñados con redundancia pero operando ambas bombas.
+    Diagnóstico: Cada bomba operando a < 50% del caudal de diseño.
+    Solución: Operar una bomba en BEP en lugar de dos al 50%.
+    Ahorro típico: 15–30%.
+
+===========================================================================
+9. ALERTAS DE DEGRADACIÓN ENERGÉTICA
+===========================================================================
+
+Indicadores que deben generar alerta en el sistema de monitoreo:
+
+  ALERTA NIVEL 1 (Advertencia):
+    - Consumo energético > 110% del consumo de referencia (misma condición de operación)
+    - Factor de potencia < 0.88
+    - SEI > 20% por encima del valor de línea base
+
+  ALERTA NIVEL 2 (Acción requerida):
+    - Consumo energético > 125% del consumo de referencia
+    - Factor de potencia < 0.80
+    - THD de corriente > 10%
+    - Eficiencia calculada < 65% de la eficiencia nominal
+
+  ALERTA NIVEL 3 (Crítico — intervención urgente):
+    - Consumo energético > 140% del consumo de referencia
+    - Factor de potencia < 0.70
+    - Correlación con vibración Zona C o temperatura > 80°C:
+      alta probabilidad de falla mecánica inminente afectando consumo
+
+===========================================================================
+10. REFERENCIAS
+===========================================================================
+
+  ISO 50001:2018 — Sistemas de gestión de la energía
+  IEC 60034-30:2014 — Eficiencia de motores eléctricos
+  Hydraulic Institute: Pump Life Cycle Costs — A Guide to LCC Analysis
+  UPME Colombia — Guía de uso eficiente de la energía en sistemas de bombeo (2019)
+  PROURE — Programa de Uso Racional y Eficiente de la Energía, MME Colombia
+  CREG Resolución 024/2005 — Factor de potencia en facturación industrial

@@ -1,0 +1,276 @@
+MANUAL TÉCNICO — BOMBAS CENTRÍFUGAS INDUSTRIALES
+Guía de Diagnóstico y Mantenimiento
+Referencia basada en Grundfos Service Manual + Hydraulic Institute Standards
+
+===========================================================================
+1. PRINCIPIOS DE OPERACIÓN
+===========================================================================
+
+Una bomba centrífuga convierte energía mecánica (rotación del impulsor) en
+energía hidráulica (presión y velocidad del fluido). Los componentes
+principales son:
+
+  IMPULSOR (Impeller):
+    - Transfiere energía al fluido mediante fuerza centrífuga.
+    - Tipos: abierto (sólidos), semiabierto, cerrado (fluidos limpios).
+    - Desgaste del impulsor reduce caudal y eficiencia del 2–5% por mm de holgura.
+
+  VOLUTA (Casing):
+    - Convierte velocidad en presión (difusor).
+    - Asimetría hidráulica genera carga radial sobre el eje.
+
+  SELLO MECÁNICO (Mechanical Seal):
+    - Previene fuga del fluido hacia el exterior.
+    - Vida típica: 2–5 años según fluido y condiciones.
+    - Falla: fuga visible, incremento de temperatura.
+
+  EJE (Shaft):
+    - Transmite par del motor al impulsor.
+    - Deflexión máxima admisible: L/10,000 (L = distancia entre apoyos).
+
+  COJINETES (Bearings):
+    - Radiales: soportan carga radial (peso + cargas hidráulicas).
+    - Axiales (thrust): soportan carga axial del impulsor.
+
+CURVA CARACTERÍSTICA (H-Q):
+    La relación entre altura manométrica (H) y caudal (Q) define el
+    comportamiento hidráulico. La bomba opera en el punto de intersección
+    con la curva del sistema.
+
+    BEP (Best Efficiency Point): punto de máxima eficiencia hidráulica.
+    Operar al 80–110% del BEP minimiza cargas sobre eje y rodamientos.
+
+===========================================================================
+2. MODO DE FALLA: CAVITACIÓN
+===========================================================================
+
+DEFINICIÓN:
+    Formación y colapso violento de burbujas de vapor dentro del impulsor
+    cuando la presión local cae por debajo de la presión de vapor del fluido.
+
+CAUSAS PRINCIPALES:
+    1. NPSH disponible < NPSH requerido (causa más común)
+    2. Temperatura del fluido elevada (reduce presión de vapor)
+    3. Caudal excesivo (operación a derecha de la curva HQ)
+    4. Obstrucción en la tubería de succión (válvula parcialmente cerrada)
+    5. Tubería de succión de diámetro insuficiente (velocidad > 2 m/s)
+    6. Nivel de succión bajo (vórtices, arrastre de aire)
+    7. Altura de succión excesiva (> 6–7 m sobre nivel del líquido)
+
+SÍNTOMAS FÍSICOS:
+    - Ruido característico de "gravilla" o "crepitación" en la bomba
+    - Vibración de banda ancha en alta frecuencia (1–20 kHz)
+    - Fluctuaciones de presión y caudal (indicadores oscilan)
+    - Caída de rendimiento (H y Q reducidos)
+    - Picaduras en impulsor y voluta (daño a largo plazo)
+
+SÍNTOMAS EN VIBRACIÓN (espectro):
+    - Elevación del piso de ruido en banda 1–20 kHz
+    - Componente de banda ancha irregular (no armónica)
+    - Posibles pulsaciones a frecuencia del paso de paletas (BPF = n_paletas × RPM/60)
+
+NPSH — Net Positive Suction Head:
+    NPSHd (disponible) = (Pa/ρg) + (Vs²/2g) + Za - (Pv/ρg) - hf_succión
+    NPSHr (requerido): especificado por el fabricante en la curva de la bomba.
+
+    Margen mínimo recomendado: NPSHd > NPSHr + 0.5 m (Hydraulic Institute)
+    Margen para fluidos calientes o volátiles: NPSHd > NPSHr + 2.0 m
+
+DIAGNÓSTICO RÁPIDO DE CAVITACIÓN:
+    1. Cerrar parcialmente válvula de descarga → si vibración disminuye:
+       cavitación por exceso de caudal (operación a derecha del BEP).
+    2. Incrementar nivel en tanque de succión → si vibración disminuye:
+       cavitación por NPSHd insuficiente.
+    3. Abrir válvula de succión completamente → verificar obstrucciones.
+
+ACCIONES CORRECTIVAS:
+    - Corto plazo: Reducir caudal con válvula de descarga hasta que cese ruido.
+    - Mediano plazo: Reducir temperatura del fluido si posible.
+    - Largo plazo: Rediseñar sistema de succión (diámetro, longitud, altura).
+                   Cambiar impulsor por uno con menor NPSHr.
+                   Instalar bomba de refuerzo (booster) en succión.
+
+DAÑO POR CAVITACIÓN EN IMPULSOR:
+    - Leve: Rugosidad superficial, pérdida de < 1 mm de material.
+    - Moderado: Picaduras visibles, pérdida de 1–3 mm, reducción de eficiencia 3–8%.
+    - Severo: Perforación de paletas, desequilibrio del impulsor.
+    Acción: Inspección visual durante próxima parada. Reparación por soldadura
+            o reemplazo si pérdida de espesor > 30% del original.
+
+===========================================================================
+3. MODO DE FALLA: OPERACIÓN FUERA DEL BEP
+===========================================================================
+
+Operar fuera del BEP genera múltiples problemas simultáneos:
+
+OPERACIÓN A LA IZQUIERDA DEL BEP (caudal bajo):
+    - Recirculación interna en succión y descarga del impulsor.
+    - Síntomas: vibración de baja frecuencia, ruido, calentamiento.
+    - Carga radial puede ser 5–8× mayor que en BEP.
+    - Umbral crítico: Q < 60% BEP durante períodos prolongados.
+    - Riesgo: falla de sello mecánico, daño a rodamientos, calentamiento del fluido.
+
+OPERACIÓN A LA DERECHA DEL BEP (caudal alto):
+    - Condición favorecedora de cavitación.
+    - NPSH requerido aumenta exponencialmente.
+    - Posible sobrecarga del motor (si curva de potencia es creciente).
+    - Umbral crítico: Q > 115% BEP.
+
+DIAGNÓSTICO POR VIBRACIÓN:
+    - Pico en 1× RPM con componente radial elevado.
+    - Sub-armónicas (0.5× RPM) o vibración irregular en operación a izquierda.
+    - Ruido de banda ancha en operación a derecha (cavitación).
+
+CORRECCIÓN:
+    - Ajustar punto de operación mediante control de velocidad (VFD).
+    - Recorte de impulsor para desplazar la curva H-Q.
+    - Rediseño del sistema hidráulico (tubería, válvulas).
+
+===========================================================================
+4. MODO DE FALLA: DESALINEACIÓN EJE-MOTOR
+===========================================================================
+
+La desalineación es la causa más frecuente de fallas en acoplamiento y
+rodamientos en conjuntos motor-bomba.
+
+TIPOS:
+    Angular: Los ejes forman un ángulo. Fuerza axial cíclica en el acoplamiento.
+    Paralela: Los ejes son paralelos pero no coinciden. Fuerzas radiales cíclicas.
+    Combinada: Combinación de angular y paralela (más común en campo).
+
+SÍNTOMAS EN VIBRACIÓN:
+    - Angular: 1× RPM dominante en axial, relación axial/radial > 50%.
+    - Paralela: 2× RPM dominante en radial.
+    - Combinada: 1× y 2× RPM con componentes en ambas direcciones.
+    - Frecuencia de acoplamiento visible si se usa acoplamiento de engranajes.
+
+TOLERANCIAS DE ALINEACIÓN:
+    Velocidad < 1800 RPM:  angular < 0.05°, paralela < 0.05 mm
+    Velocidad 1800–3600 RPM: angular < 0.03°, paralela < 0.03 mm
+    Velocidad > 3600 RPM:  angular < 0.02°, paralela < 0.02 mm
+
+PROCEDIMIENTO DE ALINEACIÓN LÁSER:
+    1. Montar reflectores y transmisor/receptor en los ejes.
+    2. Medir en 4 posiciones (0°, 90°, 180°, 270°).
+    3. Calcular correcciones verticales y horizontales.
+    4. Ajustar calzas bajo la base del motor.
+    5. Verificar después de apretar pernos de base.
+    6. Verificar en temperatura de operación (expansión térmica).
+
+NOTA: Verificar alineación después de cada intervención de mantenimiento
+      que implique desmontaje del acoplamiento.
+
+===========================================================================
+5. MODO DE FALLA: DESEQUILIBRIO DEL IMPULSOR
+===========================================================================
+
+CAUSAS:
+    - Desgaste asimétrico del impulsor por sólidos o cavitación.
+    - Depósitos (incrustaciones, cal, sólidos adheridos) en las paletas.
+    - Daño físico (impacto de sólido, corrosión severa).
+    - Balanceo original insuficiente (nueva instalación).
+
+SÍNTOMAS:
+    - Pico dominante en 1× RPM, principalmente en dirección radial (X e Y).
+    - Amplitud proporcional al cuadrado de la velocidad.
+    - Fase estable al medir en múltiples instancias.
+    - Diferencia de amplitud entre ejes X e Y puede indicar resonancia.
+
+LÍMITES DE BALANCE (ISO 1940):
+    Grado G6.3: bombas de proceso industrial
+      → masa de desequilibrio permisible = 6.3 × masa_rotor / velocidad_angular
+    Grado G2.5: bombas de servicio crítico
+      → mayor precisión, menor vibración residual
+
+CORRECCIÓN:
+    - Limpiar impulsor de depósitos (inspección visual + presión de agua).
+    - Si desgaste asimétrico: balanceo dinámico en máquina de balance.
+    - Si daño severo: reemplazo del impulsor.
+
+===========================================================================
+6. HOLGURA DE IMPULSOR (CLEARANCE)
+===========================================================================
+
+La holgura entre el impulsor y el anillo de desgaste (wear ring) afecta
+directamente el rendimiento hidráulico:
+
+  Holgura nominal:    0.1–0.4 mm (según diámetro del impulsor)
+  Holgura de alerta:  > 0.6 mm
+  Holgura crítica:    > 1.0 mm (reemplazo de anillo de desgaste)
+
+Impacto en rendimiento:
+  Cada 0.1 mm adicional de holgura → reducción de eficiencia ≈ 1–2%.
+  Síntoma: reducción de caudal y presión sin causa eléctrica aparente.
+
+Medición: Con manómetro en descarga y medidor de caudal, comparar con
+          curva original. Si H y Q caen > 5%, inspeccionar anillos de desgaste.
+
+===========================================================================
+7. DIAGNÓSTICO INTEGRAL — MATRIZ DE SÍNTOMAS
+===========================================================================
+
+SÍNTOMA → CAUSAS PROBABLES → VERIFICACIÓN
+
+Vibración radial alta 1× RPM:
+  → Desequilibrio, resonancia, desalineación angular
+  → Análisis de fase, prueba de variación de velocidad
+
+Vibración radial alta 2× RPM:
+  → Desalineación paralela, holgura mecánica
+  → Alineación láser, torques de fijación
+
+Vibración axial alta:
+  → Desalineación angular, empuje axial, resonancia axial
+  → Relación axial/radial, verificar carga axial del proceso
+
+Ruido de gravilla / vibración banda ancha:
+  → Cavitación, contaminación en rodamientos
+  → NPSH, análisis de lubricante
+
+Vibración irregular no armónica:
+  → Recirculación interna, holgura severa, desgaste de rodamiento Etapa 3-4
+  → Operar al BEP, inspección de rodamientos
+
+Temperatura cojinete > 80°C sin vibración anómala:
+  → Lubricación insuficiente, sellado deficiente del cojinete
+  → Verificar cantidad y calidad del lubricante
+
+Pérdida de caudal progresiva:
+  → Desgaste de anillo de desgaste, depósitos en impulsor, cavitación
+  → Comparar con curva original, inspección interna
+
+===========================================================================
+8. PROGRAMA DE MANTENIMIENTO PREVENTIVO
+===========================================================================
+
+DIARIO (operador):
+  - Verificar temperatura de cojinetes (táctil o termómetro infrarrojo)
+  - Verificar ausencia de fugas en sellos mecánicos
+  - Verificar presión de succión y descarga
+  - Escuchar ruidos anómalos
+
+MENSUAL (técnico):
+  - Medición de vibración en todos los puntos (ISO 10816)
+  - Análisis de tendencia respecto a línea base
+  - Verificar tensión y alineación de acoplamiento
+
+SEMESTRAL:
+  - Análisis de lubricante (viscosidad, contaminación, partículas)
+  - Verificar estado del sello mecánico
+  - Medir consumo eléctrico y comparar con curva de potencia
+
+ANUAL:
+  - Inspección interna (impulsor, anillos de desgaste, sello)
+  - Balanceo de impulsor si vibración > 3 mm/s en 1× RPM
+  - Reemplazo de rodamientos si superan 20,000 horas de operación
+
+===========================================================================
+9. REFERENCIAS TÉCNICAS
+===========================================================================
+
+  Grundfos Service Manual — Pumps CR, NB, NK Series
+  Hydraulic Institute Standards for Centrifugal Pumps (ANSI/HI 1.1-1.6)
+  ISO 9905:1994 — Requisitos técnicos para bombas centrífugas clase I
+  ISO 5199:2002 — Bombas centrifugas clase II — Requisitos técnicos
+  ISO 13709:2009 — Bombas para la industria petrolera (API 610)
+  ISO 1940-1:2003 — Balanceo dinámico de rotores

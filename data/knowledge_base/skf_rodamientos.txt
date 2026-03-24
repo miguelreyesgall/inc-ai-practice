@@ -1,0 +1,269 @@
+GUÍA DE ANÁLISIS DE FALLAS EN RODAMIENTOS — BASADA EN METODOLOGÍA SKF
+Manual Técnico de Referencia para Diagnóstico Industrial
+Referencia: SKF Bearing Maintenance Handbook + ISO 15243
+
+===========================================================================
+1. INTRODUCCIÓN
+===========================================================================
+
+Los rodamientos son el componente más crítico en equipos rotativos
+industriales. Estadísticamente, el 43% de las fallas prematuras en motores
+eléctricos y bombas se originan en rodamientos. Una metodología sistemática
+de diagnóstico permite:
+
+  - Detectar fallas en Fase 1 o 2 (antes del fallo catastrófico)
+  - Identificar la causa raíz para evitar recurrencia
+  - Programar reemplazos planificados en lugar de paradas de emergencia
+  - Reducir el consumo de lubricante y energía
+
+Vida nominal de un rodamiento (L10): número de millones de revoluciones
+que el 90% de un lote de rodamientos idénticos alcanza sin fatiga
+superficial. En la práctica, las fallas prematuras ocurren a < 20% de L10
+por causas prevenibles.
+
+===========================================================================
+2. CLASIFICACIÓN DE MODOS DE FALLA (ISO 15243)
+===========================================================================
+
+ISO 15243 clasifica los modos de falla en rodamientos en 6 grupos:
+
+GRUPO 1 — FATIGA (Fatigue)
+  Subtipos:
+    1.1 Fatiga subsuperficial (sub-surface fatigue):
+        Causa: Carga cíclica repetitiva dentro de los límites de diseño.
+        Síntomas: Spalling (descamación) en pista de rodadura.
+        Patrón vibración: BPFO o BPFI en espectro, armónicas periódicas.
+        Tiempo desarrollo: Largo (meses a años).
+
+    1.2 Fatiga superficial (surface-initiated fatigue):
+        Causa: Lubricación deficiente, contaminación, rugosidad excesiva.
+        Síntomas: Micropitting, desgaste adhesivo.
+        Patrón vibración: Elevación del piso de ruido en alta frecuencia.
+        Tiempo desarrollo: Medio (semanas a meses).
+
+GRUPO 2 — DESGASTE (Wear)
+  Subtipos:
+    2.1 Desgaste abrasivo:
+        Causa: Partículas contaminantes en el lubricante (polvo, arena, metal).
+        Síntomas: Holgura interna aumentada, ruido general elevado.
+        Patrón vibración: Banda ancha, incremento progresivo de amplitud global.
+        Umbral de alerta: Incremento > 3 dB en kurtosis o > 0.5 g RMS en
+                          banda 1–10 kHz.
+
+    2.2 Desgaste adhesivo (scuffing/smearing):
+        Causa: Lubricación insuficiente en arranques frecuentes o alta carga.
+        Síntomas: Marcas de adhesión en pista, material transferido.
+        Patrón vibración: Picos irregulares no síncronos.
+
+GRUPO 3 — CORROSIÓN (Corrosion)
+  Subtipos:
+    3.1 Corrosión por humedad:
+        Causa: Agua o humedad en el lubricante (> 0.1% agua en grasa).
+        Síntomas: Picaduras rojizas en pista de rodadura.
+        Detección: Cambio de color del lubricante, análisis de aceite.
+
+    3.2 Corrosión por corriente eléctrica (EDM — Electric Discharge Machining):
+        Causa: Corriente de fuga desde el inversor VFD pasando por el rodamiento.
+        Síntomas: Picaduras uniformes en pista (fluting), color gris mate.
+        Patrón vibración: Ruido de alta frecuencia irregular, similar a desgaste.
+        Prevención: Rodamiento aislado en extremo opuesto al accionamiento.
+        Acción: Instalar filtro de modo común en VFD. Rodamiento cerámico.
+
+    3.3 Falsa brinelación (fretting corrosion):
+        Causa: Microdesplazamientos durante transporte o vibración sin rotación.
+        Síntomas: Marcas elípticas en posición de carga, color rojizo.
+        Patrón vibración: Ruido irregular, vibración en arranque que disminuye.
+
+GRUPO 4 — EROSIÓN (Erosion)
+    Causa: Cavitación hidráulica en bombas, fluido a presión.
+    Síntomas: Picaduras en superficie de rodadura del lado hidráulico.
+    Diagnóstico: Correlacionar con eventos de cavitación en la bomba.
+
+GRUPO 5 — FRACTURA Y CRAQUEO (Cracking and Fracturing)
+    5.1 Fractura forzada: Impacto durante montaje (golpes de martillo).
+    5.2 Fractura por fatiga: Ciclos de carga repetitiva extrema.
+    5.3 Fractura termal: Choque térmico en procesos con cambios bruscos.
+    Síntomas: Ruido impulsivo severo, vibración alta en todos los ejes.
+
+GRUPO 6 — DEFORMACIÓN PLÁSTICA (Plastic Deformation)
+    6.1 Brinelación verdadera: Cargas estáticas que superan límite elástico.
+        Síntomas: Indentaciones a espacios iguales en la pista de rodadura.
+        Patrón vibración: Picos en frecuencia = velocidad × número de elementos.
+
+===========================================================================
+3. FRECUENCIAS CARACTERÍSTICAS DE DEFECTO
+===========================================================================
+
+Las frecuencias de defecto se calculan a partir de la geometría del rodamiento
+y la velocidad de rotación. Para un rodamiento de n elementos rodantes,
+diámetro de bola d, diámetro primitivo D, ángulo de contacto α:
+
+BPFO — Ball Pass Frequency Outer Race (frecuencia de paso pista exterior):
+  Fórmula: BPFO = (n/2) × RPM/60 × (1 - d×cos(α)/D)
+  Diagnóstico: Defecto en la pista exterior del rodamiento.
+  Patrón: Amplitud modular (varía con la carga al pasar por la zona cargada).
+  Ejemplo (6205, 1450 RPM): BPFO ≈ 5.4 × 24.2 Hz ≈ 130 Hz
+
+BPFI — Ball Pass Frequency Inner Race (frecuencia de paso pista interior):
+  Fórmula: BPFI = (n/2) × RPM/60 × (1 + d×cos(α)/D)
+  Diagnóstico: Defecto en la pista interior del rodamiento.
+  Patrón: Bandas laterales a ±1× RPM alrededor del pico BPFI.
+  Ejemplo (6205, 1450 RPM): BPFI ≈ 3.6 × 24.2 Hz ≈ 87 Hz
+
+BSF — Ball Spin Frequency (frecuencia de giro del elemento rodante):
+  Fórmula: BSF = (D/2d) × RPM/60 × (1 - (d×cos(α)/D)²)
+  Diagnóstico: Defecto en el elemento rodante (bola o rodillo).
+  Patrón: Modulado por FTF, aparece en armónicas pares (2×BSF).
+
+FTF — Fundamental Train Frequency (frecuencia de la jaula):
+  Fórmula: FTF = (1/2) × RPM/60 × (1 - d×cos(α)/D)
+  Diagnóstico: Defecto o daño en la jaula del rodamiento.
+  Patrón: Frecuencia muy baja (< 1× RPM), modulación de otras frecuencias.
+
+NOTA PRÁCTICA: En la mayoría de los sistemas de monitoreo, las frecuencias
+características se calculan automáticamente desde la base de datos del
+rodamiento (número de parte + velocidad de rotación).
+
+===========================================================================
+4. DIAGNÓSTICO POR ETAPAS DE DESARROLLO
+===========================================================================
+
+ETAPA 1 — INICIO DE DEFECTO (Detección temprana)
+  Indicadores:
+    - Incremento de kurtosis (factor de cresta) > 6 (normal: 3)
+    - Incremento de HFD (High Frequency Detection) > 3 dB
+    - No visible en espectro de velocidad convencional
+  Vida útil restante estimada: semanas a meses
+  Acción: Aumentar frecuencia de muestreo. Lubricar si aplica.
+
+ETAPA 2 — DESARROLLO
+  Indicadores:
+    - Frecuencias características visibles en espectro de aceleración
+    - Bandas laterales (sidebands) alrededor de BPFO o BPFI
+    - kurtosis > 10
+  Vida útil restante estimada: días a semanas
+  Acción: Planificar reemplazo. Monitoreo diario.
+
+ETAPA 3 — FALLA AVANZADA
+  Indicadores:
+    - Armónicas de frecuencias características claramente visibles
+    - Piso de ruido elevado en todo el espectro
+    - Vibración global > Zona C (ISO 10816)
+    - Temperatura cojinete > 80°C
+  Vida útil restante estimada: horas a días
+  Acción: Reemplazo urgente. Riesgo de daño secundario al eje y alojamiento.
+
+ETAPA 4 — FALLA INMINENTE
+  Indicadores:
+    - Pérdida de frecuencias características (señal caótica)
+    - Vibración global > Zona D
+    - Temperatura > 100°C o incremento súbito de temperatura
+  Acción: PARADA INMEDIATA. Inspección visual antes de reiniciar.
+
+===========================================================================
+5. ANÁLISIS CAUSAS RAÍZ — ÁRBOL DE DECISIÓN
+===========================================================================
+
+PREGUNTA 1: ¿La falla es en pista exterior (BPFO dominante)?
+  SÍ → Verificar:
+       a) Montaje incorrecto (fuerza de inserción sobre aro exterior)
+       b) Carga radial excesiva (diseño o proceso)
+       c) Contaminación por partículas
+
+PREGUNTA 2: ¿La falla es en pista interior (BPFI dominante)?
+  SÍ → Verificar:
+       a) Interferencia incorrecta eje-rodamiento (< o > tolerancia)
+       b) Corriente eléctrica (EDM) — buscar fluting
+       c) Lubricación insuficiente en zona de alta carga
+
+PREGUNTA 3: ¿Hay vibración axial + BPFI/BPFO?
+  SÍ → Verificar:
+       a) Carga axial no considerada en el diseño
+       b) Empuje axial excesivo en bomba (desgaste de impulsor)
+       c) Expansión térmica no compensada
+
+PREGUNTA 4: ¿Hay ruido de banda ancha sin frecuencias características?
+  SÍ → Posibles causas:
+       a) Desgaste abrasivo por contaminación
+       b) Lubricante agotado o incorrecto
+       c) Falla Etapa 4 (frecuencias características ya no distinguibles)
+
+===========================================================================
+6. LUBRICACIÓN — CRITERIOS TÉCNICOS
+===========================================================================
+
+La lubricación deficiente causa el 36% de las fallas prematuras en rodamientos.
+
+GRASA (aplicaciones generales):
+  Cantidad: Rellenar al 30–50% del volumen libre de la carcasa.
+             Sobre-lubricación genera calor por cizallamiento.
+  Frecuencia: Según calculadora SKF LubriCalc (función de RPM, temperatura,
+               tipo de rodamiento, condiciones del ambiente).
+  Temperatura máxima NLGI 2: 120°C continuo / 150°C pico.
+
+ACEITE (alta velocidad o alta temperatura):
+  Viscosidad: Seleccionar ISO VG según velocidad nominal (factor n×d).
+              n×d < 50,000: ISO VG 100–150
+              n×d 50,000–200,000: ISO VG 46–68
+              n×d > 200,000: ISO VG 22–32
+  Nivel de aceite: Según indicador de nivel (no superar eje del rodamiento).
+
+SEÑALES DE LUBRICACIÓN DEGRADADA:
+  - Temperatura cojinete incrementa > 5°C/hora
+  - Vibración aumenta gradualmente en alta frecuencia
+  - Cambio de color en la grasa (oscurecimiento, presencia de agua)
+  - Partículas metálicas en análisis de aceite (Fe > 50 ppm)
+
+===========================================================================
+7. MONTAJE Y DESMONTAJE — ERRORES FRECUENTES
+===========================================================================
+
+ERROR 1: Golpear el aro incorrecto durante montaje
+  Consecuencia: Brinelación inmediata de la pista de rodadura.
+  Corrección: Usar herramienta de montaje (SKF TMFT) que aplica fuerza
+              solo sobre el aro de interferencia.
+
+ERROR 2: Interferencia eje incorrecta
+  Consecuencia: < interferencia → rodamiento gira en el eje (fretting).
+                > interferencia → reducción de holgura interna, sobrecalentamiento.
+  Corrección: Medir eje y alojamiento con micrómetro. Verificar tolerancia
+              según tabla ISO (k5/m5 para aro interno, H7 para alojamiento).
+
+ERROR 3: Montaje en frío de rodamiento grande (> 60 mm de diámetro interior)
+  Consecuencia: Fuerzas de inserción elevadas dañan pistas.
+  Corrección: Calentar rodamiento a 80–100°C (inductivo o baño de aceite).
+              NUNCA > 120°C. NUNCA con llama directa.
+
+ERROR 4: Alineación incorrecta al montar en eje escalonado
+  Consecuencia: Carga angular no distribuida uniformemente.
+  Corrección: Verificar perpendicularidad del asiento con comparador.
+
+===========================================================================
+8. CORRELACIÓN CON VARIABLES DE PROCESO
+===========================================================================
+
+Para bombas centrífugas, correlacionar vibración de rodamiento con:
+
+  CAUDAL (Q):
+    - Operación fuera de BEP (Best Efficiency Point) genera cargas radiales
+      adicionales sobre los rodamientos del impulsor.
+    - Caudal < 60% BEP: carga radial puede superar 3× el valor en BEP.
+    - Síntoma: Vibración radial elevada, calentamiento de rodamiento de impulsor.
+
+  PRESIÓN DIFERENCIAL (ΔP):
+    - Alta presión diferencial → mayor carga axial en bombas de simple efecto.
+    - Correlación: Si BPFI aumenta con incremento de presión → carga axial excesiva.
+
+  TEMPERATURA DEL FLUIDO:
+    - Fluidos > 100°C requieren lubricantes de alta temperatura y mayor
+      frecuencia de análisis de rodamientos.
+
+===========================================================================
+9. REFERENCIAS
+===========================================================================
+
+  SKF Bearing Maintenance Handbook (publicación SKF PUB BU/P1 10220/1 ES)
+  ISO 15243:2017 — Rodamientos: modos de falla y causas
+  ISO 281:2007   — Capacidad de carga dinámica básica y vida nominal
+  ISO 5593:1997  — Vocabulario de rodamientos
+  SKF LubriCalc  — Herramienta de cálculo de intervalos de relubricación

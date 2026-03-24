@@ -1,0 +1,101 @@
+version: "3.9"
+
+# ============================================================
+# Uptime AI Practice — Infraestructura Docker
+# ============================================================
+# Servicios:
+#   - pgvector  → base de conocimiento RAG (puerto 5432)
+#   - timescaledb → datos de anomalías / sensores (puerto 5433)
+#   - n8n       → orquestación de agentes (puerto 5678)
+# ============================================================
+
+services:
+
+  # ----------------------------------------------------------
+  # pgvector: PostgreSQL con extensión vector para RAG
+  # Actúa como sustituto local de Supabase
+  # ----------------------------------------------------------
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: uptime_pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uptime_ai
+      POSTGRES_USER: uptime_user
+      POSTGRES_PASSWORD: uptime_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uptime_user -d uptime_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ----------------------------------------------------------
+  # TimescaleDB: PostgreSQL con extensión de series de tiempo
+  # Almacena clusters de anomalías e interpretaciones del agente
+  # ----------------------------------------------------------
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: uptime_timescaledb
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uptime_sensors
+      POSTGRES_USER: uptime_user
+      POSTGRES_PASSWORD: uptime_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - tsdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uptime_user -d uptime_sensors"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ----------------------------------------------------------
+  # n8n: orquestador de flujos de trabajo para los agentes
+  # Interfaz disponible en http://localhost:5678
+  # ----------------------------------------------------------
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: uptime_n8n
+    restart: unless-stopped
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      # Persistencia de credenciales y flujos
+      - N8N_ENCRYPTION_KEY=uptime_n8n_secret_key_cambiar_en_prod
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      pgvector:
+        condition: service_healthy
+      timescaledb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5678/healthz || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# ============================================================
+# Volúmenes persistentes — los datos sobreviven reinicios
+# ============================================================
+volumes:
+  pgdata:
+    driver: local
+  tsdata:
+    driver: local
+  n8n_data:
+    driver: local

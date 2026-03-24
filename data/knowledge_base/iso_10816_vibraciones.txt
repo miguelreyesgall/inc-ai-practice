@@ -1,0 +1,210 @@
+NORMA ISO 10816 — EVALUACIÓN DE LA VIBRACIÓN MECÁNICA EN MÁQUINAS
+Guía Técnica de Referencia para Sistemas de Monitoreo Industrial
+Versión de referencia basada en ISO 10816-3 para maquinaria industrial
+
+===========================================================================
+1. INTRODUCCIÓN Y ALCANCE
+===========================================================================
+
+La norma ISO 10816 establece los criterios para evaluar la severidad de la
+vibración en máquinas rotativas medida sobre partes no rotantes (carcasa,
+cojinetes, soporte). Se aplica principalmente a:
+
+- Bombas centrífugas industriales
+- Compresores rotativos
+- Ventiladores y sopladores
+- Motores eléctricos de inducción
+- Turbinas de vapor y gas (potencia < 50 MW)
+
+La medición se realiza en velocidad de vibración (mm/s RMS) o en
+desplazamiento (µm pico-pico) dependiendo del rango de frecuencia.
+
+Rangos de frecuencia aplicables:
+- Baja frecuencia:   2 – 10 Hz   (desplazamiento en µm)
+- Media frecuencia: 10 – 1000 Hz (velocidad en mm/s RMS)
+- Alta frecuencia: > 1000 Hz     (aceleración en g RMS)
+
+===========================================================================
+2. ZONAS DE SEVERIDAD — CLASIFICACIÓN PRINCIPAL
+===========================================================================
+
+ISO 10816 define cuatro zonas de evaluación de severidad:
+
+ZONA A — NUEVA / RECIÉN INSTALADA
+  Velocidad de vibración: 0.0 – 2.3 mm/s RMS
+  Estado: Máquina nueva o recién puesta en servicio.
+  Diagnóstico: Condición óptima. No se requiere ninguna acción.
+  Acción recomendada: Continuar operación normal. Registrar como línea base.
+
+ZONA B — ACEPTABLE PARA OPERACIÓN CONTINUA
+  Velocidad de vibración: 2.3 – 4.5 mm/s RMS
+  Estado: Vibración aceptable para operación indefinida.
+  Diagnóstico: Posible desgaste incipiente o leve desalineación.
+  Acción recomendada: Monitoreo mensual. Registrar tendencia.
+
+ZONA C — ALERTA — OPERACIÓN LIMITADA
+  Velocidad de vibración: 4.5 – 7.1 mm/s RMS
+  Estado: No apta para operación indefinida. Riesgo de daño.
+  Diagnóstico: Desgaste avanzado, desalineación significativa, o
+               desequilibrio dinámico notable.
+  Acción recomendada: Programar intervención en próxima parada planificada.
+                      Incrementar frecuencia de monitoreo a semanal.
+                      Investigar causa raíz antes de siguiente ciclo.
+
+ZONA D — PELIGRO — RIESGO DE DAÑO INMEDIATO
+  Velocidad de vibración: > 7.1 mm/s RMS
+  Estado: Niveles que pueden causar daño en corto tiempo.
+  Diagnóstico: Fallo inminente de rodamiento, fractura de eje, o fallo
+               estructural severo.
+  Acción recomendada: PARADA INMEDIATA recomendada. Inspección técnica
+                      antes de reiniciar. Verificar integridad estructural.
+
+===========================================================================
+3. LÍMITES POR CLASE DE MÁQUINA (ISO 10816-3)
+===========================================================================
+
+La norma subdivide los límites según la clase de máquina:
+
+GRUPO 1 — Máquinas grandes (potencia > 15 kW, velocidad < 1500 rpm):
+  Zona A: < 2.3 mm/s RMS
+  Zona B: 2.3 – 4.5 mm/s RMS
+  Zona C: 4.5 – 7.1 mm/s RMS
+  Zona D: > 7.1 mm/s RMS
+
+GRUPO 2 — Máquinas medianas (15–300 kW, 1000–15000 rpm):
+  Zona A: < 2.8 mm/s RMS
+  Zona B: 2.8 – 5.6 mm/s RMS
+  Zona C: 5.6 – 9.0 mm/s RMS
+  Zona D: > 9.0 mm/s RMS
+
+GRUPO 3 — Bombas (con motor, potencia > 15 kW):
+  Zona A: < 2.3 mm/s RMS
+  Zona B: 2.3 – 4.5 mm/s RMS
+  Zona C: 4.5 – 7.1 mm/s RMS
+  Zona D: > 7.1 mm/s RMS
+
+===========================================================================
+4. ANÁLISIS DE FRECUENCIA Y PATRONES DIAGNÓSTICOS
+===========================================================================
+
+El análisis espectral (FFT) permite identificar la causa raíz de la
+vibración mediante la frecuencia dominante:
+
+DESEQUILIBRIO DINÁMICO (Imbalance):
+  Frecuencia característica: 1× RPM (primera armónica de la velocidad)
+  Patrón: Pico dominante en 1× RPM, amplitud proporcional a la velocidad.
+  Ejes afectados: Principalmente radial (X e Y), mínimo en axial.
+  Diagnóstico: Distribución asimétrica de masa en el rotor.
+  Confirmación: Fase estable en medición sincrónica (stroboscópica).
+  Acción: Balanceo dinámico del rotor. Umbral típico: > 2.0 mm/s en 1× RPM.
+
+DESALINEACIÓN (Misalignment):
+  Frecuencia característica: 1× y 2× RPM con componente axial significativa.
+  Patrón: Picos en 1× y 2× RPM. Vibración axial > 50% de la radial.
+  Tipos:
+    - Angular: pico dominante en 1× RPM, alta vibración axial.
+    - Paralela: pico dominante en 2× RPM, vibración radial.
+    - Combinada: ambos componentes presentes.
+  Diagnóstico: Eje motor y eje conducido no están en línea.
+  Acción: Realineación con alineador láser. Tolerancia típica < 0.05 mm.
+
+HOLGURA MECÁNICA (Looseness):
+  Frecuencia característica: Múltiplos de 0.5× y 1× RPM, subarmónicas.
+  Patrón: Espectro rico en armónicas (2×, 3×, 4× RPM y subarmónicas 0.5×).
+  Diagnóstico: Tornillos sueltos, cojinetes holgados, base inestable.
+  Acción: Inspección y apriete de fijaciones. Verificar torques de montaje.
+
+FALLO DE RODAMIENTO (Bearing Defect):
+  Frecuencias características (BPFO, BPFI, BSF, FTF — ver sección SKF).
+  Patrón: Bandas de alta frecuencia (1–20 kHz), elevación del piso de ruido.
+  Diagnóstico: Defecto en pista exterior, interior, elemento rodante o jaula.
+  Acción: Reemplazo del rodamiento. Verificar lubricación y montaje.
+
+CAVITACIÓN EN BOMBAS:
+  Frecuencia característica: Banda ancha de alta frecuencia (> 1 kHz).
+  Patrón: Ruido de banda ancha, similar a gravilla. Elevación del piso.
+  Diagnóstico: Formación y colapso de burbujas de vapor en el impulsor.
+  Acción: Verificar NPSH disponible vs requerido. Revisar succión.
+
+===========================================================================
+5. VIBRACIÓN AXIAL — CRITERIOS ADICIONALES
+===========================================================================
+
+La vibración axial es un indicador clave de:
+  - Desalineación angular (axial > 50% de radial)
+  - Empuje axial excesivo en bombas multietapa
+  - Desgaste de cojinetes de empuje (thrust bearings)
+  - Resonancia estructural en dirección axial
+
+Límites axiales orientativos para bombas industriales:
+  Normal:  < 1.5 mm/s RMS
+  Alerta:  1.5 – 3.0 mm/s RMS
+  Crítico: > 3.0 mm/s RMS
+
+===========================================================================
+6. TEMPERATURA DE COJINETES — CORRELACIÓN CON VIBRACIÓN
+===========================================================================
+
+La temperatura de cojinetes complementa el análisis de vibración:
+
+  Normal:    < 70°C (temperatura ambiente + 40°C)
+  Alerta:    70 – 85°C
+  Crítico:   > 85°C o incremento > 10°C en menos de 2 horas
+
+Causas de temperatura elevada:
+  - Lubricación insuficiente o degradada
+  - Carga excesiva sobre el rodamiento
+  - Holgura incorrecta de montaje (interferencia excesiva)
+  - Contaminación del lubricante (agua, partículas)
+  - Corriente eléctrica pasando por el rodamiento (EDM)
+
+Correlación vibración-temperatura:
+  Si vibración ZONA C + temperatura > 80°C: alta probabilidad de fallo
+  inminente de rodamiento. Acción: inspección inmediata, reemplazar si
+  se confirma deterioro por análisis de aceite o inspección visual.
+
+===========================================================================
+7. PROCEDIMIENTO DE MEDICIÓN
+===========================================================================
+
+Para garantizar repetibilidad y comparabilidad de mediciones:
+
+1. Puntos de medición: En cada cojinete, en 3 ejes (X radial, Y radial, Z axial).
+2. Sensor: Acelerómetro piezoeléctrico, frecuencia de corte ≥ 10 kHz.
+3. Montaje: Roscado o adhesivo epóxico para mediciones permanentes.
+             Imán o sonda manual solo para inspecciones periódicas.
+4. Condición operativa: Máquina a temperatura y carga estabilizadas
+                        (mínimo 20 minutos de operación antes de medir).
+5. Promedio: Mínimo 3 lecturas por punto, descartar outliers.
+6. Registro: Anotar RPM, carga, temperatura ambiente y del cojinete.
+
+===========================================================================
+8. TENDENCIAS Y ALARMAS RECOMENDADAS
+===========================================================================
+
+Estrategia de alarmas para sistemas de monitoreo continuo:
+
+ALARMA 1 (Advertencia):
+  Criterio: Incremento del 25% respecto a la línea base, o entrada a Zona C.
+  Acción: Notificar al técnico de mantenimiento. Aumentar frecuencia de muestreo.
+
+ALARMA 2 (Peligro):
+  Criterio: Incremento del 50% respecto a la línea base, o entrada a Zona D.
+  Acción: Notificar urgente. Evaluar parada de emergencia.
+
+Tendencia de deterioro típica en rodamientos:
+  - Fase 1 (inicio): Incremento de alta frecuencia (> 5 kHz) — detectable con kurtosis.
+  - Fase 2 (desarrollo): Bandas laterales alrededor de frecuencias características.
+  - Fase 3 (severo): Armónicas visibles, piso de ruido elevado.
+  - Fase 4 (fallo): Banda ancha dominante, pérdida de frecuencias características.
+
+===========================================================================
+9. REFERENCIAS NORMATIVAS
+===========================================================================
+
+  ISO 10816-1:1995  — Evaluación de la vibración mecánica (principios generales)
+  ISO 10816-3:2009  — Maquinaria industrial de potencia nominal > 15 kW
+  ISO 10816-7:2009  — Bombas rotativas (incluyendo centrifugas)
+  ISO 13373-1:2002  — Monitoreo de condición — medición de vibración
+  ISO 13374:2003    — Procesamiento, comunicación y presentación de datos
+  VDI 2056:1964     — Estándar alemán histórico (base de ISO 10816)
